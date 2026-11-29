@@ -22,9 +22,9 @@ cd java-project-61
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+View the recording asciinem at:
 
----
+    https://asciinema.org/a/1QF0OPiAsKUDPTpI
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>
