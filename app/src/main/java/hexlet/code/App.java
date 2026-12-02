@@ -1,5 +1,7 @@
 package hexlet.code;
 
+import hexlet.code.games.Calc;
+import hexlet.code.games.Even;
 import java.util.Scanner;
 
 public class App {
@@ -8,6 +10,7 @@ public class App {
         System.out.println("Please enter the game number and press Enter.");
         System.out.println("1 - Greet");
         System.out.println("2 - Even");
+        System.out.println("3 - Calc");
         System.out.println("0 - Exit");
         System.out.print("Your choice: ");
         int choice = input.nextInt();
@@ -17,11 +20,15 @@ public class App {
                 break;
 
             case 1:
-                String userName = Cli.getUserName();
+                Engine.greeting();
                 break;
 
             case 2:
-                Even.startEvenGame();
+                Engine.run(new Even());
+                break;
+
+            case 3:
+                Engine.run(new Calc());
                 break;
         }
     }

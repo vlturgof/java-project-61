@@ -25,6 +25,7 @@ cd java-project-61
 View the recording asciinem at:
 
     https://asciinema.org/a/1QF0OPiAsKUDPTpI
+    https://asciinema.org/a/5or3UyH8nr7ooSzS
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>
