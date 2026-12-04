@@ -3,6 +3,7 @@ package hexlet.code;
 import hexlet.code.games.Calc;
 import hexlet.code.games.Even;
 import hexlet.code.games.Gcd;
+import hexlet.code.games.Progression;
 import java.util.Scanner;
 
 public class App {
@@ -13,6 +14,7 @@ public class App {
         System.out.println("2 - Even");
         System.out.println("3 - Calc");
         System.out.println("4 - GCD");
+        System.out.println("5 - Progression");
         System.out.println("0 - Exit");
         System.out.print("Your choice: ");
         int choice = input.nextInt();
@@ -35,6 +37,10 @@ public class App {
 
             case 4:
                 Engine.run(new Gcd());
+                break;
+
+            case 5:
+                Engine.run(new Progression());
                 break;
         }
     }
