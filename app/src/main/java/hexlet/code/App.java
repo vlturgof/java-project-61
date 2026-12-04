@@ -26,7 +26,7 @@ public class App {
                 break;
 
             case 1:
-                Engine.greeting();
+                Engine.greeting(input);
                 break;
 
             case 2:

@@ -7,6 +7,7 @@ import java.util.Random;
 public class Progression implements Game {
     public int position;
     public int interval;
+    public String correctAnswer;
 
     @Override
     public String getRules() {
@@ -25,6 +26,7 @@ public class Progression implements Game {
             progression[i] = Integer.toString(newValue);
         }
 
+        correctAnswer = progression[position];
         progression[position] = "..";
         String strProgression = Arrays.toString(progression);
 
@@ -33,14 +35,6 @@ public class Progression implements Game {
 
     @Override
     public String getCorrectAnswer(String question) {
-        String[] strProgression = question.split(", ");
-        int numBefore = 0;
-        for (int i = 0; i < strProgression.length - 1; i++) {
-            if (strProgression[i].equals("..")) {
-                numBefore = Integer.parseInt(strProgression[i - 1]);
-                break;
-            }
-        }
-        return Integer.toString(numBefore + interval);
+        return correctAnswer;
     }
 }
