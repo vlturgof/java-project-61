@@ -17,8 +17,7 @@ public class Engine {
         return input.nextLine();
     }
 
-    public static void run(Game game) {
-        Scanner input = new Scanner(System.in);
+    public static void run(Game game, Scanner input) {
         String user = greeting(input);
         System.out.println(game.getRules());
         for (int i = 0; i < ROUNDS_COUNT; i++) {
