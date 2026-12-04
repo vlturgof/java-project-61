@@ -28,6 +28,7 @@ View the recording asciinem at:
     https://asciinema.org/a/5or3UyH8nr7ooSzS
     https://asciinema.org/a/piEjbEuAFniv3a1w
     https://asciinema.org/a/NdMjH8LOeBBnME6E
+    https://asciinema.org/a/0UGygcZfuVir6lqV
 <details>
 <summary>Автоматические тесты Хекслета</summary>
 
