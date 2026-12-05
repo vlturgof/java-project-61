@@ -10,7 +10,7 @@ public class Prime implements Game {
 
     public String getQuestion() {
         Random random = new Random();
-        int num = random.nextInt(10);
+        int num = random.nextInt(100);
         return Integer.toString(num);
     }
 
@@ -27,7 +27,7 @@ public class Prime implements Game {
             return false;
         } else {
             int end = (int) Math.sqrt(num);
-            for (int i = 3; i < end; i += 2) {
+            for (int i = 3; i <= end; i += 2) {
                 if (num % i == 0) {
                     return false;
                 }

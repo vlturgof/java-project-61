@@ -2,16 +2,18 @@ package hexlet.code;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.PrintWriter;
 
 public class Engine {
     static final int ROUNDS_COUNT = 3;
 
     public static String greeting(BufferedReader reader) throws IOException {
-        System.out.println("\nWelcome to the Brain Games!");
-        System.out.print("May I have your name? ");
+        PrintWriter out = new PrintWriter(System.out, true); // autoFlush = true
+        out.println("\nWelcome to the Brain Games!");
+        out.print("May I have your name? ");
+        out.flush();
         String userName = getUserName(reader);
-        System.out.println("Hello, %s!".formatted(userName));
-        System.out.flush();
+        out.println("Hello, %s!".formatted(userName));
         return userName;
     }
 
@@ -20,27 +22,25 @@ public class Engine {
     }
 
     public static void run(Game game, BufferedReader reader) throws IOException {
+        PrintWriter out = new PrintWriter(System.out, true);
         String user = greeting(reader);
-        System.out.println(game.getRules());
-        System.out.flush();
+        out.println(game.getRules());
         for (int i = 0; i < ROUNDS_COUNT; i++) {
             String question = game.getQuestion();
-            System.out.println("Question: " + question);
-            System.out.flush();
-            System.out.print("Answer: ");
-            System.out.flush();
+            out.println("Question: " + question);
+            out.print("Answer: ");
+            out.flush();
             String userAnswer = reader.readLine();
             String correctAnswer = game.getCorrectAnswer(question);
             if (!userAnswer.equals(correctAnswer)) {
-                System.out.println(
+                out.println(
                         "'%s' is wrong answer ;(. Correct answer was '%s'."
                                 .formatted(userAnswer, correctAnswer));
-                System.out.println("Let's try again, %s!".formatted(user));
+                out.println("Let's try again, %s!".formatted(user));
                 return;
             }
-            System.out.println("Correct!");
-            System.out.flush();
+            out.println("Correct!");
         }
-        System.out.println("Congratulations, %s!".formatted(user));
+        out.println("Congratulations, %s!".formatted(user));
     }
 }
