@@ -28,7 +28,7 @@ public class Engine {
         for (int i = 0; i < ROUNDS_COUNT; i++) {
             String question = game.getQuestion();
             out.println("Question: " + question);
-            out.print("Answer: ");
+            out.print("Your answer: ");
             out.flush();
             String userAnswer = reader.readLine();
             String correctAnswer = game.getCorrectAnswer(question);

@@ -28,9 +28,8 @@ public class Progression implements Game {
 
         correctAnswer = progression[position];
         progression[position] = "..";
-        String strProgression = Arrays.toString(progression);
 
-        return strProgression.substring(1, strProgression.length() - 1);
+        return String.join(" ", progression);
     }
 
     @Override
