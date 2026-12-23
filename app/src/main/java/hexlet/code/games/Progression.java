@@ -1,20 +1,29 @@
 package hexlet.code.games;
 
-import hexlet.code.Game;
+import hexlet.code.Engine;
 import java.util.Random;
 
-public class Progression implements Game {
-    public int position;
-    public int interval;
-    public String correctAnswer;
+public class Progression {
+    public static int position;
+    public static int interval;
+    public static String correctAnswer;
 
-    @Override
-    public String getRules() {
+    public static String getRules() {
         return "What number is missing in the progression?";
     }
 
-    @Override
-    public String getQuestion() {
+    public static String[][] playGame() {
+        String[][] gameRounds = new String[Engine.ROUNDS_COUNT][2];
+
+        for (int i = 0; i < Engine.ROUNDS_COUNT; i++) {
+            gameRounds[i][0] = generateProgression();
+            gameRounds[i][1] = correctAnswer;
+        }
+
+        return gameRounds;
+    }
+
+    public static String generateProgression() {
         Random random = new Random();
         position = random.nextInt(9 - 1) + 1;
         interval = random.nextInt(10 - 1) + 1;
@@ -29,10 +38,5 @@ public class Progression implements Game {
         progression[position] = "..";
 
         return String.join(" ", progression);
-    }
-
-    @Override
-    public String getCorrectAnswer(String question) {
-        return correctAnswer;
     }
 }

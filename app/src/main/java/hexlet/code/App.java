@@ -35,23 +35,23 @@ public class App {
                 break;
 
             case 2:
-                Engine.run(new Even(), reader);
+                Engine.run(Even.getRules(), Even.playGame(), reader);
                 break;
 
             case 3:
-                Engine.run(new Calc(), reader);
+                Engine.run(Calc.getRules(), Calc.playGame(), reader);
                 break;
 
             case 4:
-                Engine.run(new Gcd(), reader);
+                Engine.run(Gcd.getRules(), Gcd.playGame(), reader);
                 break;
 
             case 5:
-                Engine.run(new Progression(), reader);
+                Engine.run(Progression.getRules(), Progression.playGame(), reader);
                 break;
 
             case 6:
-                Engine.run(new Prime(), reader);
+                Engine.run(Prime.getRules(), Prime.playGame(), reader);
                 break;
         }
     }

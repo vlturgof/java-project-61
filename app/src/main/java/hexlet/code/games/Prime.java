@@ -1,21 +1,28 @@
 package hexlet.code.games;
 
-import hexlet.code.Game;
+import hexlet.code.Engine;
 import java.util.Random;
 
-public class Prime implements Game {
-    public String getRules() {
+public class Prime {
+    public static String getRules() {
         return "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
     }
 
-    public String getQuestion() {
+    public static String[][] playGame() {
         Random random = new Random();
-        int num = random.nextInt(100);
-        return Integer.toString(num);
+        String[][] gameRounds = new String[Engine.ROUNDS_COUNT][2];
+
+        for (int i = 0; i < Engine.ROUNDS_COUNT; i++) {
+            int num = random.nextInt(100);
+            gameRounds[i][0] = Integer.toString(num);
+            gameRounds[i][1] = getCorrectAnswer(num);
+        }
+
+        return gameRounds;
     }
 
-    public String getCorrectAnswer(String question) {
-        return (isPrime(Integer.parseInt(question))) ? "yes" : "no";
+    public static String getCorrectAnswer(int num) {
+        return (isPrime(num)) ? "yes" : "no";
     }
 
     public static boolean isPrime(int num) {

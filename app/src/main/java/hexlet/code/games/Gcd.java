@@ -1,37 +1,36 @@
 package hexlet.code.games;
 
-import hexlet.code.Game;
+import hexlet.code.Engine;
 import java.util.Random;
 
-public class Gcd implements Game {
-    @Override
-    public String getRules() {
+public class Gcd {
+    public static String getRules() {
         return "Find the greatest common divisor of given numbers.";
     }
 
-    @Override
-    public String getQuestion() {
+    public static String[][] playGame() {
         Random random = new Random();
-        int num1 = random.nextInt(100);
-        int num2 = random.nextInt(100);
-        return "%d %d".formatted(num1, num2);
+        String[][] gameRounds = new String[Engine.ROUNDS_COUNT][2];
+
+        for (int i = 0; i < Engine.ROUNDS_COUNT; i++) {
+            int num1 = random.nextInt(100);
+            int num2 = random.nextInt(100);
+            String nums = "%d %d".formatted(num1, num2);
+
+            gameRounds[i][0] = nums;
+            gameRounds[i][1] = getCorrectAnswer(num1, num2);
+        }
+
+        return gameRounds;
     }
 
-    @Override
-    public String getCorrectAnswer(String question) {
-        String[] parts = question.split(" ");
-        int num1 = Integer.parseInt(parts[0]);
-        int num2 = Integer.parseInt(parts[1]);
-        int result = getGcd(num1, num2);
-        return Integer.toString(result);
-    }
-
-    public int getGcd(int num1, int num2) {
+    public static String getCorrectAnswer(int num1, int num2) {
         while (num2 != 0) {
             int temp = num2;
             num2 = num1 % num2;
             num1 = temp;
         }
-        return num1;
+
+        return Integer.toString(num1);
     }
 }
