@@ -1,7 +1,6 @@
 package hexlet.code.games;
 
 import hexlet.code.Game;
-import java.util.Arrays;
 import java.util.Random;
 
 public class Progression implements Game {
